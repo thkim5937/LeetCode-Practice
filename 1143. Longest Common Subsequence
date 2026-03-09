@@ -1,0 +1,28 @@
+class Solution {
+    private int[][] helper(String text1, String text2, int i, int j, int[][] array) {
+        if (i == 0 || j == 0) {
+            array[i][j] = 0;
+            return array;
+        }
+        if (text1.charAt(i - 1) == text2.charAt(j - 1)) {
+            helper(text1, text2, i - 1, j - 1, array);
+            array[i][j] = array[i - 1][j - 1] + 1;
+        }
+        else {
+            int[][]arr1=helper(text1, text2, i - 1, j, array);
+            int[][]arr2=helper(text1, text2, i, j - 1, array);
+            array[i][j] = Math.max(array[i - 1][j], array[i][j - 1]);
+        }
+        return array;
+    }
+
+    public int longestCommonSubsequence(String text1, String text2) {
+
+        int n = text1.length();
+        int m = text2.length();
+        int[][] array = new int[n + 1][m + 1];
+        array = helper(text1, text2, n, m, array);
+
+        return array[n][m];
+    }
+}
